@@ -15,6 +15,9 @@ const messages = [];
 const users = new Map();
 
 app.use(express.static(path.join(__dirname, 'public')));
+app.get('/', (_, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'chat-room.html'));
+});
 app.get('/healthz', (_, res) => res.status(200).send('ok'));
 
 io.on('connection', (socket) => {
